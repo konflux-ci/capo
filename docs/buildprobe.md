@@ -29,9 +29,6 @@ When the same build argument key appears in both `-build-arg-file` and
 buildprobe writes YAML to stdout with the following structure:
 
 ```yaml
-image:
-    pullspec: <tag>
-    digest: <resolved_digest>
 base_image:
     pullspec: <tag>
     digest: <resolved_digest>
@@ -43,7 +40,6 @@ extra_images:
       digest: <resolved_digest>
 ```
 
-- **image** — The built image identified by `-tag`, with its resolved digest.
 - **base_image** — The base image of the last stage.
 - **builder_base_images** — Images from `FROM` instructions that are reachable from the
   final (or target) stage. Images named `scratch` and `oci-archive:` references

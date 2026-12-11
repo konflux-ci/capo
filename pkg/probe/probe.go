@@ -27,7 +27,7 @@ type Image struct {
 // image itself, its base images (FROM lines), and any extra images referenced
 // via COPY --from or RUN --mount.
 type BuildMetadata struct {
-	Image              Image   `yaml:"image,omitempty"`
+	Image              Image   `yaml:"-"`
 	BaseImage          Image   `yaml:"base_image,omitempty"`
 	BuilderBaseImages  []Image `yaml:"builder_base_images,omitempty"`
 	ExtraImages        []Image `yaml:"extra_images,omitempty"`

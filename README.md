@@ -111,13 +111,10 @@ stage), and the source image pullspec with digest:
 }
 ```
 
-Buildprobe outputs YAML to stdout with the built image, base images, and
+Buildprobe outputs YAML to stdout with base images and
 extra images with their resolved digests:
 
 ```yaml
-image:
-    pullspec: localhost/myimage:latest
-    digest: sha256:abc123...
 base_images:
     - pullspec: registry.access.redhat.com/ubi9/ubi-minimal:latest
       digest: sha256:def456...
