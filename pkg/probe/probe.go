@@ -23,11 +23,9 @@ type Image struct {
 	Digest string
 }
 
-// BuildMetadata holds the images involved in a container build: the built
-// image itself, its base images (FROM lines), and any extra images referenced
-// via COPY --from or RUN --mount.
+// BuildMetadata holds the final stage base image, builder stage base images,
+// and extra images referenced by COPY --from or RUN --mount.
 type BuildMetadata struct {
-	Image              Image   `yaml:"-"`
 	BaseImage          Image   `yaml:"base_image,omitempty"`
 	BuilderBaseImages  []Image `yaml:"builder_base_images,omitempty"`
 	ExtraImages        []Image `yaml:"extra_images,omitempty"`
@@ -44,7 +42,6 @@ func (m BuildMetadata) GatherPullspecs() []string {
 		seen[img.Pullspec] = true
 		res = append(res, img.Pullspec)
 	}
-	add(m.Image)
 	add(m.BaseImage)
 	for _, img := range m.BuilderBaseImages {
 		add(img)
@@ -57,8 +54,6 @@ func (m BuildMetadata) GatherPullspecs() []string {
 
 // ProbeOpts configures a Probe invocation.
 type ProbeOpts struct {
-	// Tag of the built image
-	tag string
 	// Reader of the containerfile
 	containerfile io.Reader
 	// Target stage of the build
@@ -123,7 +118,6 @@ func Probe(
 	tag string, cfile io.Reader, client storageclient.Client, options ...ProbeOption,
 ) (BuildMetadata, error) {
 	opts := ProbeOpts {
-		tag: tag,
 		containerfile: cfile,
 		target: "",
 		skipUnusedStages: true,
@@ -137,16 +131,6 @@ func Probe(
 	}
 
 	meta := BuildMetadata{}
-	meta.Image.Pullspec = opts.tag
-
-	if client != nil {
-		digest, err := client.ResolveDigest(opts.tag)
-		if err != nil {
-			return meta, fmt.Errorf("%w %q: %w", ErrDigestResolve, opts.tag, err)
-		}
-
-		meta.Image.Digest = digest.String()
-	}
 
 	cf, err := containerfile.Parse(
 		opts.containerfile,
