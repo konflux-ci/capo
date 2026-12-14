@@ -36,10 +36,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{
 					Pullspec: "quay.io/fedora:42",
 					Digest:   "fedoradigest",
@@ -60,10 +56,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages: []Image{
@@ -84,10 +76,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/fedora:42", Digest: "fedoradigest"},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -111,10 +99,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages: []Image{
@@ -133,10 +117,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -154,10 +134,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages: []Image{
@@ -176,10 +152,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/fedora:42", Digest: "fedoradigest"},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -200,10 +172,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/fedora:42", Digest: "fedoradigest"},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -228,10 +196,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -255,10 +219,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -283,10 +243,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/fedora:42", Digest: "fedoradigest"},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -308,10 +264,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages:       []Image{},
@@ -331,10 +283,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -355,10 +303,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{},
 				BuilderBaseImages: []Image{},
 				ExtraImages:       []Image{},
@@ -379,10 +323,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/alpine:3", Digest: "alpinedigest"},
@@ -401,10 +341,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -426,10 +362,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{},
 				BuilderBaseImages: []Image{},
 				ExtraImages: []Image{
@@ -451,10 +383,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage: Image{Pullspec: "quay.io/fedora:42", Digest: "fedoradigest"},
 				BuilderBaseImages: []Image{
 					{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
@@ -475,10 +403,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages: []Image{
@@ -497,10 +421,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages: []Image{
@@ -518,10 +438,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages:       []Image{},
@@ -537,10 +453,6 @@ func TestProbe(t *testing.T) {
 				"quay.io/image:latest": "imagedigest",
 			},
 			expected: BuildMetadata{
-				Image: Image{
-					Pullspec: "quay.io/image:latest",
-					Digest:   "imagedigest",
-				},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9", Digest: "rheldigest"},
 				BuilderBaseImages: []Image{},
 				ExtraImages:       []Image{},
@@ -577,13 +489,11 @@ func TestGatherPullspecs(t *testing.T) {
 	}{
 		"all fields populated": {
 			meta: BuildMetadata{
-				Image:             Image{Pullspec: "quay.io/image:latest"},
 				BaseImage:         Image{Pullspec: "quay.io/fedora:42"},
 				BuilderBaseImages: []Image{{Pullspec: "quay.io/rhel:9"}},
 				ExtraImages:       []Image{{Pullspec: "quay.io/tools:1"}},
 			},
 			expected: []string{
-				"quay.io/image:latest",
 				"quay.io/fedora:42",
 				"quay.io/rhel:9",
 				"quay.io/tools:1",
@@ -591,7 +501,6 @@ func TestGatherPullspecs(t *testing.T) {
 		},
 		"duplicates are removed": {
 			meta: BuildMetadata{
-				Image:             Image{Pullspec: "quay.io/rhel:9"},
 				BaseImage:         Image{Pullspec: "quay.io/rhel:9"},
 				BuilderBaseImages: []Image{{Pullspec: "quay.io/rhel:9"}},
 				ExtraImages:       []Image{{Pullspec: "quay.io/rhel:9"}},
@@ -600,13 +509,11 @@ func TestGatherPullspecs(t *testing.T) {
 		},
 		"empty pullspecs are skipped": {
 			meta: BuildMetadata{
-				Image:             Image{Pullspec: "quay.io/image:latest"},
 				BaseImage:         Image{},
 				BuilderBaseImages: []Image{{Pullspec: "quay.io/rhel:9"}},
 				ExtraImages:       []Image{},
 			},
 			expected: []string{
-				"quay.io/image:latest",
 				"quay.io/rhel:9",
 			},
 		},
