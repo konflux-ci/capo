@@ -32,8 +32,6 @@ func logRevision() {
 }
 
 type args struct {
-	// Tag of the built image
-	tag string
 	// Path to the containerfile to parse
 	containerfilePath string
 	// Build arguments passed to buildah for the build
@@ -53,16 +51,11 @@ type args struct {
 var ErrBuildContext = errors.New("invalid build context syntax, expected name=value")
 var ErrBuildEnv = errors.New("invalid build env syntax")
 var ErrNoContainerfile = errors.New("containerfile argument is required")
-var ErrNoTag = errors.New("tag argument is required")
 var ErrYAMLEncode = errors.New("error while encoding build metadata")
 
 // Define and parse command line arguments and return an "args" struct or an error.
 func parseArgs() (args, error) {
-	tag := flag.String(
-		"tag",
-		"",
-		"Tag of the built image. Required.",
-	)
+	flag.String("tag", "", "Deprecated: the built image tag is ignored.")
 
 	cfPath := flag.String(
 		"containerfile",
@@ -140,13 +133,7 @@ func parseArgs() (args, error) {
 		return args{}, ErrNoContainerfile
 	}
 
-	if *tag == "" {
-		flag.Usage()
-		return args{}, ErrNoTag
-	}
-
 	return args{
-		tag:               *tag,
 		containerfilePath: *cfPath,
 		target:            *target,
 		buildArgs:         buildArgs,
@@ -185,7 +172,7 @@ func main() {
 		log.Fatalf("Could not create storage client: %s", err)
 	}
 
-	meta, err := probe.Probe(args.tag, cfReader, client,
+	meta, err := probe.Probe(cfReader, client,
 		probe.WithTarget(args.target),
 		probe.WithArgs(buildArgs),
 		probe.WithEnvVars(args.envVars),

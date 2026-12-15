@@ -16,7 +16,7 @@ buildah unshare buildprobe [flags]
 ## Flags
 
 - `-containerfile` _path_ — Path to the Containerfile used in the build. **Required.**
-- `-tag` _pullspec_ — Tag of the built image. **Required.**
+- `-tag` _pullspec_ — Deprecated. Accepted for compatibility and ignored.
 - `-build-arg` _KEY=VALUE_ — Build argument passed to buildah. Can be specified multiple times.
 - `-build-arg-file` _path_ — Path to a file of build arguments, one `KEY=VALUE` per line. Blank lines and lines starting with `#` are ignored. Read before `-build-arg` values.
 - `-target` _stage_ — Build target stage passed to buildah, if any. When set, only stages reachable from the target are included in the output.
@@ -54,8 +54,7 @@ Basic usage:
 
 ```bash
 buildah unshare buildprobe \
-    -containerfile=Containerfile \
-    -tag=quay.io/myorg/myimage:latest
+    -containerfile=Containerfile
 ```
 
 With build arguments from a file and CLI overrides:
@@ -64,8 +63,7 @@ With build arguments from a file and CLI overrides:
 buildah unshare buildprobe \
     -build-arg-file=build-args.env \
     -build-arg ALPINE_TAG=3.21 \
-    -containerfile=Containerfile \
-    -tag=quay.io/myorg/myimage:latest
+    -containerfile=Containerfile
 ```
 
 Building a specific target stage:
@@ -73,6 +71,5 @@ Building a specific target stage:
 ```bash
 buildah unshare buildprobe \
     -containerfile=Containerfile \
-    -target=packager \
-    -tag=quay.io/myorg/myimage:latest
+    -target=packager
 ```

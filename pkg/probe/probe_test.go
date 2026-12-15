@@ -18,7 +18,6 @@ func TestProbe(t *testing.T) {
 
 	tests := map[string]struct {
 		containerfile string
-		tag           string
 		options       []ProbeOption
 		digests       map[string]digest.Digest
 		expected      BuildMetadata
@@ -29,7 +28,6 @@ func TestProbe(t *testing.T) {
 							COPY . .
 							FROM quay.io/fedora:42
 							COPY --from=builder /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/fedora:42":    "fedoradigest",
@@ -49,7 +47,6 @@ func TestProbe(t *testing.T) {
 		"extra image from COPY --from": {
 			containerfile: `FROM quay.io/rhel:9
 							COPY --from=quay.io/tools:1 /bin/tool /usr/bin/tool`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/tools:1":      "toolsdigest",
@@ -69,7 +66,6 @@ func TestProbe(t *testing.T) {
 							COPY . .
 							FROM quay.io/fedora:42
 							COPY --from=builder /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/fedora:42":    "fedoradigest",
@@ -91,7 +87,6 @@ func TestProbe(t *testing.T) {
 							FROM quay.io/rhel:9
 							COPY --from=quay.io/tools:1 /bin/tool /usr/bin/tool
 							COPY --from=quay.io/utils:2 /bin/util /usr/bin/util`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/tools:1":      "toolsdigest",
@@ -111,7 +106,6 @@ func TestProbe(t *testing.T) {
 			containerfile: `FROM quay.io/rhel:9 as builder
 							FROM scratch
 							COPY --from=builder /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/image:latest": "imagedigest",
@@ -127,7 +121,6 @@ func TestProbe(t *testing.T) {
 		"extra image from RUN --mount=from": {
 			containerfile: `FROM quay.io/rhel:9
 							RUN --mount=type=bind,from=quay.io/tools:1,src=/bin/tool,dst=/tmp/tool /tmp/tool --version`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/tools:1":      "toolsdigest",
@@ -145,7 +138,6 @@ func TestProbe(t *testing.T) {
 			containerfile: `FROM quay.io/rhel:9 AS builder
 							FROM quay.io/fedora:42
 							RUN --mount=type=bind,from=builder,src=/app,dst=/app ls /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/fedora:42":    "fedoradigest",
@@ -165,7 +157,6 @@ func TestProbe(t *testing.T) {
 							COPY . .
 							FROM quay.io/fedora:42
 							COPY --from=0 /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/fedora:42":    "fedoradigest",
@@ -189,7 +180,6 @@ func TestProbe(t *testing.T) {
 							COPY . .
 							FROM scratch
 							COPY --from=builder /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/fedora:42":    "fedoradigest",
@@ -212,7 +202,6 @@ func TestProbe(t *testing.T) {
 							FROM builder AS child
 							FROM scratch
 							COPY --from=child /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/tools:1":      "toolsdigest",
@@ -235,7 +224,6 @@ func TestProbe(t *testing.T) {
 							COPY . .
 							FROM quay.io/fedora:42
 							COPY --from=builder /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/alpine:3":     "alpinedigest",
 				"quay.io/rhel:9":       "rheldigest",
@@ -257,7 +245,6 @@ func TestProbe(t *testing.T) {
 							COPY . .
 							FROM scratch
 							COPY --from=builder /app /app`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithTarget("builder")},
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
@@ -275,7 +262,6 @@ func TestProbe(t *testing.T) {
 							FROM quay.io/fedora:42 AS fedorabuilder
 							COPY . .
 							FROM scratch`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithSkipUnusedStages(false)},
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
@@ -297,7 +283,6 @@ func TestProbe(t *testing.T) {
 							FROM quay.io/fedora:42 AS fedorabuilder
 							COPY . .
 							FROM scratch`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithSkipUnusedStages(true)},
 			digests: map[string]digest.Digest{
 				"quay.io/image:latest": "imagedigest",
@@ -315,7 +300,6 @@ func TestProbe(t *testing.T) {
 							COPY --from=first /app /app
 							FROM quay.io/fedora:42
 							COPY --from=second /build /build`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithTarget("second")},
 			digests: map[string]digest.Digest{
 				"quay.io/alpine:3":     "alpinedigest",
@@ -335,7 +319,6 @@ func TestProbe(t *testing.T) {
 							COPY . .
 							FROM quay.io/rhel:9
 							COPY --from=builder /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/image:latest": "imagedigest",
@@ -356,7 +339,6 @@ func TestProbe(t *testing.T) {
 							FROM scratch
 							COPY --from=builder2 /tool2 /usr/bin/tool
 							COPY --from=oci-archive:/extra /bin/extra /usr/bin/extra`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/tools:1":      "toolsdigest",
 				"quay.io/image:latest": "imagedigest",
@@ -376,7 +358,6 @@ func TestProbe(t *testing.T) {
 							COPY --from=builder1 /app /app2
 							FROM quay.io/fedora:42
 							COPY --from=builder2 /app /app`,
-			tag: "quay.io/image:latest",
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
 				"quay.io/fedora:42":    "fedoradigest",
@@ -395,7 +376,6 @@ func TestProbe(t *testing.T) {
 							ARG TOOL_IMAGE=default:tool
 							FROM ${BASE_IMAGE}
 							COPY --from=${TOOL_IMAGE} /bin/tool /usr/bin/tool`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithArgs(map[string]string{"BASE_IMAGE": "quay.io/rhel:9", "TOOL_IMAGE": "quay.io/tools:1"})},
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
@@ -413,7 +393,6 @@ func TestProbe(t *testing.T) {
 		"env vars resolve COPY --from image": {
 			containerfile: `FROM quay.io/rhel:9
 							COPY --from=${TOOL_IMAGE} /bin/tool /usr/bin/tool`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithEnvVars(map[string]string{"TOOL_IMAGE": "quay.io/tools:1"})},
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
@@ -431,7 +410,6 @@ func TestProbe(t *testing.T) {
 		"build context prevents COPY --from appearing as extra image": {
 			containerfile: `FROM quay.io/rhel:9
 							COPY --from=mycontext /src /dst`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithBuildContexts(map[string]string{"mycontext": "/local/path"})},
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
@@ -446,7 +424,6 @@ func TestProbe(t *testing.T) {
 		"build context takes precedence over external image": {
 			containerfile: `FROM quay.io/rhel:9
 							COPY --from=quay.io/tools:1 /bin/tool /usr/bin/tool`,
-			tag:     "quay.io/image:latest",
 			options: []ProbeOption{WithBuildContexts(map[string]string{"quay.io/tools:1": "/local/path"})},
 			digests: map[string]digest.Digest{
 				"quay.io/rhel:9":       "rheldigest",
@@ -468,7 +445,7 @@ func TestProbe(t *testing.T) {
 				test.digests, make(map[string]storageclient.OCIImageConfig),
 			)
 
-			actual, err := Probe(test.tag, strings.NewReader(test.containerfile), client, test.options...)
+			actual, err := Probe(strings.NewReader(test.containerfile), client, test.options...)
 			if err != nil {
 				t.Fatalf("Probe returned unexpected error: %v", err)
 			}

@@ -115,7 +115,7 @@ func WithSkipUnusedStages(skipUnusedStages bool) ProbeOption {
 // Probe parses the passed containerfile and collects build metadata. When
 // client is non-nil, image digests are resolved through the storage client.
 func Probe(
-	tag string, cfile io.Reader, client storageclient.Client, options ...ProbeOption,
+	cfile io.Reader, client storageclient.Client, options ...ProbeOption,
 ) (BuildMetadata, error) {
 	opts := ProbeOpts {
 		containerfile: cfile,
